@@ -1,0 +1,24 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>appareils</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">appareils</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-list>
+    @for (appareil of appareilsList; track appareil.name){
+      <ion-item>
+        <ion-label>
+          <ion-button (click)="onLoadAppareil(appareil)"><ion-icon name="power-outline" size="small" [color] = "appareil.etat ? 'danger' : 'secondary'"></ion-icon>
+            <div>{{ appareil.name }}<br> </div> 
+          </ion-button>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

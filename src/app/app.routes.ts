@@ -10,4 +10,12 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'appareils',
+    loadComponent: () => import('./appareils/appareils.page').then( m => m.AppareilsPage)
+  },
+  {
+    path: 'single-appareil',
+    loadComponent: () => import('./single-appareil/single-appareil.page').then( m => m.SingleAppareilPage)
+  },
 ];
